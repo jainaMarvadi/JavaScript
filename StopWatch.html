@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop watch</title>
+    <link rel="stylesheet" href="stopWatch.css">
+</head>
+<body>
+    <div class="stopwatch" id="display">00:00:00</div>
+    <div class="buttons">
+        <button id="start">Start</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+    </div>
+
+    <script>
+        const display=document.getElementById('display');
+        const startbtn=document.getElementById('start');
+        const stopbtn=document.getElementById('stop');
+        const resetbtn=document.getElementById('reset');
+
+        let seconds=0;
+        let interval=null;
+
+        function updateDisplay(){
+            let hrs=Math.floor(seconds/3600);
+            let mins=Math.floor((seconds%3600)/60);
+            let secs=seconds%60;
+
+            hrs=hrs.toString().padStart(2,'0');
+            mins=mins.toString().padStart(2,'0');
+            secs=secs.toString().padStart(2,'0');
+
+            display.textContent=`${hrs}:${mins}:${secs}`;
+        }
+
+        function startTimer(){
+            if(interval) return;
+            interval=setInterval(()=>{
+                seconds++;
+                updateDisplay();
+            },1000);
+        }
+
+        function stopTimer(){
+            clearInterval(interval);
+            interval=null;
+        }
+
+        function resetTimer(){
+            stopTimer();
+            seconds=0;
+            updateDisplay();
+        }
+
+        startbtn.addEventListener('click',startTimer);
+        stopbtn.addEventListener('click',stopTimer);
+        resetbtn.addEventListener('click',resetTimer);
+    </script>
+</body>
+</html>
